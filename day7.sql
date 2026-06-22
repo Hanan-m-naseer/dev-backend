@@ -49,7 +49,7 @@ r.vchr_regio_name AS "strRegion",
 COUNT(*) OVER() AS "intTotalCount"
 json_build_object(
     'intPk', cr.pk_bint_country_id,
-    'strNme', cr.vchr_country_name
+    'strNme', cr.vchr_country_name,
 ) AS "objCountry"
 c.vchr_user_name AS "str_created_user",
 m.vchr_user_name AS "str_modified_user",
@@ -78,5 +78,17 @@ WHERE pk_bint_region_id IN (1, 2, 3)
 
 Exercise 5: Write the reference-check UNION query
 --   (check if any regions are linked to at least one other table in your schema)
-```
 
+SELECT 'CITY' AS module,
+COUNT(*) AS count
+FROM tbl_city
+WHERE fk_bint_region_id IN (1, 2, 3)
+AND chr_document_status = 'N'
+
+UNION
+
+SELECT 'COUNTRY' AS module,
+COUNT(*) AS count
+FROM tbl_country
+WHERE fk_bint_region_id IN (1, 2, 3)
+AND chr_document_status = 'N';
